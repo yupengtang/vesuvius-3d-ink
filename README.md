@@ -11,7 +11,7 @@ The surface is the public segment `20261028201525` by Priyank Aranke (z 7538 to 
 This program predicts ink directly in the CT volume of a Herculaneum scroll, or in a z range of it, without a segmentation and without a mesh. Ink is usually read on renders of traced surfaces, so every new or corrected surface needs a new
 render and a new model run. Here the volume is processed once, and the result is a 3D ink volume on the voxel grid of the CT. Ink on any surface traced on the same CT volume, within the computed range, can then be read from it without running a model.
 
-Ink volumes of PHerc1447 (below its reserved third), PHerc0841 (the whole scroll) and parts of PHerc0211 (2,560 slices) and PHerc0343 (2,048 slices), stored at half resolution, can be downloaded here: https://huggingface.co/datasets/yupengtang/vesuvius-3d-ink.
+Ink volumes of PHerc1447 (below its reserved third), PHerc0841 (the whole scroll) and parts of PHerc0211 (2,560 slices), PHerc0306B (3,072 slices) and PHerc0343 (2,048 slices), stored at half resolution, can be downloaded here: https://huggingface.co/datasets/yupengtang/vesuvius-3d-ink.
 
 ![The same place on PHerc0841 read three ways](figures/compare_PHerc0841.png)
 
@@ -128,7 +128,7 @@ What this work adds is a set of volumes for scans of 8.6 to 9.4 um that can be d
 | `ink3d_lift.py` | the method on one crop |
 | `run_scroll.sh`, `scrolls.tsv` | one command per scroll of the 2027 Grand Prize list, with paths, sizes and reserved ranges |
 | `weights/`, `fetch_reader.py` | the licences of the two readers, argus-v3 (default) and Reader v3 (option); the script downloads a checkpoint, unchanged, from the page of its author into `weights/` and verifies its SHA-256 |
-| `umbilicus/`, `umb_from_ct.py` | umbilicus files of the 13 scrolls, of PHerc0841 and of PHerc0343 (with their licence) and the script that made them from the CT |
+| `umbilicus/`, `umb_from_ct.py` | umbilicus files of the 13 scrolls, of PHerc0841, of PHerc0343 and of PHerc0306B (with their licence) and the script that made them from the CT |
 | `ds_band.py` | level 1 of an output (mean of 2 x 2 x 2 voxels, zarr format 3), as used for the 3D ink dataset of this method |
 | `vesuvius/` | the part of the Vesuvius Challenge library (villa, ScrollPrize) that builds the reader network; argus-v3 and Reader v3 share it ([VENDORED.md](vesuvius/VENDORED.md)) |
 | `tests/` | tests, no GPU needed |
