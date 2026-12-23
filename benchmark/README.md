@@ -25,12 +25,13 @@ implementation; its number of points (30,905, 18,750 and 10,558) equals the numb
 | `scrollprize/ink_3d_dino_guided` on 256-voxel crops | 0.603 | 0.598 | this script |
 | `scrollprize/stos` | 0.550 | 0.546 | the pull request |
 
-The usual way, a 2D reader on renders of the segmented surface, gives one value per point. These are the maps published in the open data:
+The usual way, a 2D reader on renders of the segmented surface, gives one value per point. These are the maps published in the open data, and one that I made:
 
 | 2D map on the mesh | AUC at the same points |
 |---|---|
 | argus-v3, tiles of 384 | 0.885 |
 | Reader v3, tiles of 384 | 0.874 (0.875 in the pull request) |
+| Reader v5 (22 December 2026), run by me on the same meshes | 0.874 |
 | Reader v4, tiles of 384 | 0.848 |
 | ink9um-hybrid3d2d, tiles of 128 | 0.754 |
 

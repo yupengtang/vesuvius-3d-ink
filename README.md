@@ -1,12 +1,20 @@
-# 3D ink prediction from single CT crops
+# 3D ink volumes of Herculaneum scrolls, made without a mesh
 
 Yupeng Tang
+
+The ink of five Herculaneum scrolls, already computed in 3D. Download a volume and read the ink on any surface traced on the same scan, without a GPU:
+
+```bash
+python ink_on_surface.py my_surface.tifxyz PHerc0841 ink.tif
+```
+
+On the public PHerc0841 benchmark the released file has an AUC of 0.876 without a mesh; the same reader on the traced surface has 0.885. The volumes are here: https://huggingface.co/datasets/yupengtang/vesuvius-3d-ink. This repository holds the method that made them and the tools to read them.
 
 ![The same surface of PHerc0211 read three ways](figures/compare_PHerc0211.png)
 
 **The same surface of PHerc0211 read three ways.** Top: the usual way, a 2D reader (argus-v3) run on a traced surface. Middle: this work, computed in 3D without any surface. Bottom: ink96, the earlier public 3D ink volumes by forrest, which cover about 50 scans.
 Ink of PHerc0211 was not used to choose the settings of this method. The middle panel uses the same reader as the top one, so the two are expected to agree where the sheets are followed correctly. Both volumes are read at the same depth with the same contrast rule; other depths do not make the ink96 panel clearer ([benchmark/README.md](benchmark/README.md)).
-The surface is the public segment `20261028201525` by Priyank Aranke (z 7538 to 9311), shown whole.
+The surface is the public segment `20261028201525` by Priyank Aranke (z 7537 to 9310), shown whole.
 
 This program predicts ink directly in the CT volume of a Herculaneum scroll, or in a z range of it, without a segmentation and without a mesh. Ink is usually read on renders of traced surfaces, so every new or corrected surface needs a new
 render and a new model run. Here the volume is processed once, and the result is a 3D ink volume on the voxel grid of the CT. Ink on any surface traced on the same CT volume, within the computed range, can then be read from it without running a model.
@@ -30,6 +38,7 @@ On the public PHerc0841 benchmark of villa pull request [#2877](https://github.c
 | official 3D model `scrollprize/stos` on this scan, trained at 2.4 um (number of the pull request) | no | 0.550 | 0.546 |
 | argus-v3 map of the open data | yes | 0.885 | |
 | Reader v3 map of the open data | yes | 0.874 | |
+| Reader v5, run by me on the same meshes | yes | 0.874 | |
 
 The settings of this method were chosen on labels of PHerc0841 and PHerc1447, so this is not an independent test. All rows, the caveats and a script that repeats the first row in about a minute without a GPU are in
 [benchmark/README.md](benchmark/README.md).
@@ -49,6 +58,8 @@ The default reader is argus-v3 (ruiconte), a public weight average of four fine-
 ## Read ink on your own surface
 
 This needs no GPU and no model. Give the program a tifxyz surface traced on the same CT volume and the name of the scroll:
+
+Needs Python 3.11 or newer.
 
 ```bash
 pip install "zarr>=3" numpy scipy tifffile imagecodecs huggingface_hub
@@ -115,10 +126,12 @@ labelled as no ink, black is not labelled; the PHerc1447 labels are by YoussefMo
 Several people released mesh-free 3D ink tools for this scan resolution in December 2026, most of them before this one, and the idea of reading a sheet inside a CT crop with a 2D reader is not new here:
 [Grudgeboy/incrop-3d-ink](https://github.com/Grudgeboy/incrop-3d-ink), [ericnyt/vesuvius-3d-recto-stos](https://github.com/ericnyt/vesuvius-3d-recto-stos),
 [yuichi916/vesuvius-ink3d](https://github.com/yuichi916/vesuvius-ink3d), [AmfixXx/vesuvius-local-3d-ink](https://github.com/AmfixXx/vesuvius-local-3d-ink) (all 13 December) and
-[ToukoUrsin/ink3d](https://github.com/ToukoUrsin/ink3d) (22 December). Their repositories hold the code; I found no ink volumes to download there. forrest released whole-scan 3D ink volumes of about 50 scans in October 2026
+[ToukoUrsin/ink3d](https://github.com/ToukoUrsin/ink3d) (22 December). Further tools appeared between 18 and 23 December: [greenbrettmichael/vesuvius-3d-ink](https://github.com/greenbrettmichael/vesuvius-3d-ink),
+[ozisautonomoussystems/vesuvius-rectoink-16](https://github.com/ozisautonomoussystems/vesuvius-rectoink-16), [Raj037/ink3d](https://github.com/Raj037/ink3d), [Kapersky1337/recto-3d](https://github.com/Kapersky1337/recto-3d)
+and [laoniandisko/atlas-ink-3d](https://github.com/laoniandisko/atlas-ink-3d). They report scores on other test sets, so they are not in the table above. As of 23 December 2026 I found no ink volumes to download in any of these repositories. forrest released whole-scan 3D ink volumes of about 50 scans in October 2026
 ([ink96](https://dl.ash2txt.org/community-uploads/forrest/ink3d/)), PHerc1447, PHerc0841 and PHerc0211 among them, made with a 3D network.
 The Vesuvius Challenge open data also holds 3D ink prediction volumes of PHerc. Paris 4, made from its high-resolution scan.
-What this work adds is a set of volumes for scans of 8.6 to 9.4 um that can be downloaded and that score about as high as the 2D reader on the mesh, and a run time of about 0.5 s per crop on an RTX PRO 6000 (Blackwell), which makes a whole scroll practical (32 hours for PHerc0841).
+What this work adds is a set of volumes for scans of 8.6 to 9.4 um that can be downloaded and that score about as high as the 2D reader on the mesh, and a run time of about 0.5 s per crop on a 48 GB slice of an RTX PRO 6000 (Blackwell), which makes a whole scroll practical (about 32 GPU hours for PHerc0841).
 
 ## Files
 
