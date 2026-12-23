@@ -16,7 +16,8 @@ On the public PHerc0841 benchmark of villa pull request [#2877](https://github.c
 | yuichi916/vesuvius-ink3d (its author's number) | no | not given | 0.828 |
 | ericnyt/vesuvius-3d-recto-stos (its author's number) | no | 0.750 | 0.812 |
 | ink96-im1-last volume by forrest | no | 0.667 | 0.677 |
-| official 3D model `scrollprize/stos` (number of the pull request) | no | 0.550 | 0.546 |
+| official 3D model `scrollprize/ink_3d_dino_guided`, trained at 2.4 um | no | 0.603 | 0.598 |
+| official 3D model `scrollprize/stos` on this scan, trained at 2.4 um (number of the pull request) | no | 0.550 | 0.546 |
 | argus-v3 map of the open data | yes | 0.885 | |
 | Reader v3 map of the open data | yes | 0.874 | |
 
@@ -34,6 +35,32 @@ The average precision is 0.016 (PHerc0841) and 0.036 (PHerc1447) lower, and one 
 
 Every prediction comes from one crop of 256 x 256 x 256 voxels (2.40 mm at 9.362 um, 2.21 mm at 8.64 um) and from the direction of the umbilicus.
 The default reader is argus-v3 (ruiconte), a public weight average of four fine-tunes of Reader v3 (domenicor046). Reader v3 can be selected instead. The method is described in [WRITEUP.md](WRITEUP.md).
+
+## Read ink on your own surface
+
+This needs no GPU and no model. Give the program a tifxyz surface traced on the same CT volume and the name of the scroll:
+
+```bash
+pip install "zarr>=3" numpy scipy tifffile imagecodecs huggingface_hub
+python ink_on_surface.py path/to/my_surface.tifxyz PHerc0841 ink.tif
+```
+
+It downloads only the files that the surface touches, and it stops with a message if the surface names another scan. The surface may also be an address in the open data, for example
+
+```bash
+python ink_on_surface.py https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/mesh/20260220213127-on-20250821151531-9.366um.tifxyz PHerc0841 w00.tif
+```
+
+This public segment touches 2.8 GB of the ink volume; with the download it took 101 seconds on a cluster login node. On the benchmark points of the segment the map has an AUC of 0.918.
+
+## Many windings at once
+
+![Ink on eight windings of PHerc0841, read from the released volume](figures/strip_PHerc0841_T034-T041.png)
+
+**Eight of the 92 windings of PHerc0841 that I read from the released ink volume. No model was run for this picture.** The rows are lines of writing. These eight were chosen by eye because their rows are the clearest; [all 92](figures/strip_PHerc0841.jpg) are about 3,100 cm2 of papyrus
+(z 8500 to 15000), and reading them took 27 minutes on 12 CPU cores. Rows can be seen on most windings; the innermost and outermost ones show little, and the large bright patches are not writing.
+The surfaces are the flattened windings that GreenTomato5 published on 20 December as one strip
+([herculaneum-strips](https://huggingface.co/datasets/GreenTomato5/herculaneum-strips)) and on 21 December as single meshes ([herculaneum-winding-meshes](https://huggingface.co/datasets/GreenTomato5/herculaneum-winding-meshes), CC BY-NC 4.0). They were not used to make the ink volume. The settings of the method were chosen on ink labels of this scroll and of PHerc1447. Details: [windings/README.md](windings/README.md).
 
 ## Side by side with the usual way
 
@@ -71,7 +98,8 @@ Several people released mesh-free 3D ink tools for this scan resolution in Decem
 [yuichi916/vesuvius-ink3d](https://github.com/yuichi916/vesuvius-ink3d), [AmfixXx/vesuvius-local-3d-ink](https://github.com/AmfixXx/vesuvius-local-3d-ink) (all 13 December) and
 [ToukoUrsin/ink3d](https://github.com/ToukoUrsin/ink3d) (22 December). Their repositories hold the code; I found no ink volumes to download there. forrest released whole-scan 3D ink volumes of about 50 scans in October 2026
 ([ink96](https://dl.ash2txt.org/community-uploads/forrest/ink3d/)), PHerc1447, PHerc0841 and PHerc0211 among them, made with a 3D network.
-What this work adds is a set of volumes that can be downloaded and that score about as high as the 2D reader on the mesh, and a run time of about 0.5 s per crop, which makes a whole scroll practical.
+The Vesuvius Challenge open data also holds 3D ink prediction volumes of PHerc. Paris 4, made from its high-resolution scan.
+What this work adds is a set of volumes for scans of 8.6 to 9.4 um that can be downloaded and that score about as high as the 2D reader on the mesh, and a run time of about 0.5 s per crop on an RTX PRO 6000 (Blackwell), which makes a whole scroll practical (32 hours for PHerc0841).
 
 ## Files
 
@@ -87,6 +115,8 @@ What this work adds is a set of volumes that can be downloaded and that score ab
 | `tests/` | tests, no GPU needed |
 | `TRAINING_DATA.md`, `training_regions.csv` | training data, with all volumes and regions |
 | `THIRD_PARTY.md`, `LICENSE`, `CHECKLIST.md` | licences, and the rules of the 3D Ink Detection Prize mapped to files |
+| `ink_on_surface.py` | ink on a tifxyz surface from the released volumes, no model and no GPU |
+| `windings/` | the ink of 92 windings of PHerc0841: how the picture was made, agreement with letter boxes, scripts |
 | `benchmark/` | the public PHerc0841 surface benchmark: results, comparison with other methods, script |
 | `ABLATIONS.md`, `ablations/` | measured ablations of the lift (what matters for mesh-free 3D ink), with the result files and the scoring scripts |
 | `MESH_FRAME_PHerc1447.md`, `tools/fix_mesh_frame.py`, `figures/slice_*.png`, `data/mesh_frame_sweep.tsv` | eleven PHerc1447 meshes published in an older frame: earlier reports by others, evidence, matrices and the script that corrects them |
@@ -104,10 +134,11 @@ python fetch_reader.py --reader reader-v3   # optional: weights/reader-v3.pth, 1
 python tests/test_volume.py         # tiling, blending, z ranges, several processes, restart
 python tests/test_package.py        # scroll table, umbilicus files, every fetched reader on a synthetic crop
 python tests/test_umbilicus.py      # umbilicus script on a synthetic slice; packaged centres against the CT (reads from S3)
+python tests/test_ink_on_surface.py # ink_on_surface.py on a synthetic volume with known values
 python tests/test_fix_mesh_frame.py # mesh frame script on a synthetic mesh: matrices, missing points, round trip
 ```
 
-The four tests end with `ALL OK`. `constraints.txt` fixes the indirect dependencies as well.
+The five tests end with `ALL OK`. `constraints.txt` fixes the indirect dependencies as well.
 
 ## Running
 

@@ -1,0 +1,650 @@
+{
+ "boxes": 91,
+ "scored": 91,
+ "median": 0.925,
+ "p10": 0.8617,
+ "min": 0.7882,
+ "max": 0.9948,
+ "pooled": 0.915,
+ "mirrored_median": 0.7049,
+ "shifted_median": 0.591,
+ "boxes_detail": [
+  {
+   "id": 1,
+   "winding": "T006",
+   "auc": 0.9633,
+   "mirrored": 0.3496,
+   "shifted": 0.6179
+  },
+  {
+   "id": 4,
+   "winding": "T007",
+   "auc": 0.8634,
+   "mirrored": 0.7603,
+   "shifted": 0.6224
+  },
+  {
+   "id": 6,
+   "winding": "T008",
+   "auc": 0.9602,
+   "mirrored": 0.4642,
+   "shifted": 0.6323
+  },
+  {
+   "id": 24,
+   "winding": "T019",
+   "auc": 0.8676,
+   "mirrored": 0.7996,
+   "shifted": 0.2437
+  },
+  {
+   "id": 37,
+   "winding": "T021",
+   "auc": 0.9625,
+   "mirrored": 0.7263,
+   "shifted": 0.4931
+  },
+  {
+   "id": 42,
+   "winding": "T023",
+   "auc": 0.966,
+   "mirrored": 0.8634,
+   "shifted": 0.588
+  },
+  {
+   "id": 43,
+   "winding": "T023",
+   "auc": 0.9363,
+   "mirrored": 0.4896,
+   "shifted": 0.7017
+  },
+  {
+   "id": 50,
+   "winding": "T025",
+   "auc": 0.9724,
+   "mirrored": 0.9032,
+   "shifted": 0.489
+  },
+  {
+   "id": 53,
+   "winding": "T026",
+   "auc": 0.9534,
+   "mirrored": 0.8609,
+   "shifted": 0.3975
+  },
+  {
+   "id": 54,
+   "winding": "T026",
+   "auc": 0.9801,
+   "mirrored": 0.7323,
+   "shifted": 0.7832
+  },
+  {
+   "id": 55,
+   "winding": "T026",
+   "auc": 0.9459,
+   "mirrored": 0.7014,
+   "shifted": 0.4713
+  },
+  {
+   "id": 56,
+   "winding": "T028",
+   "auc": 0.8617,
+   "mirrored": 0.7071,
+   "shifted": 0.3439
+  },
+  {
+   "id": 72,
+   "winding": "T031",
+   "auc": 0.9205,
+   "mirrored": 0.7413,
+   "shifted": 0.6286
+  },
+  {
+   "id": 74,
+   "winding": "T031",
+   "auc": 0.91,
+   "mirrored": 0.6442,
+   "shifted": 0.592
+  },
+  {
+   "id": 75,
+   "winding": "T031",
+   "auc": 0.8329,
+   "mirrored": 0.6888,
+   "shifted": 0.5782
+  },
+  {
+   "id": 76,
+   "winding": "T032",
+   "auc": 0.8817,
+   "mirrored": 0.4864,
+   "shifted": null
+  },
+  {
+   "id": 77,
+   "winding": "T032",
+   "auc": 0.932,
+   "mirrored": 0.6623,
+   "shifted": 0.4899
+  },
+  {
+   "id": 80,
+   "winding": "T031",
+   "auc": 0.9589,
+   "mirrored": 0.7848,
+   "shifted": 0.5526
+  },
+  {
+   "id": 94,
+   "winding": "T032",
+   "auc": 0.9347,
+   "mirrored": 0.6525,
+   "shifted": 0.7058
+  },
+  {
+   "id": 95,
+   "winding": "T032",
+   "auc": 0.9034,
+   "mirrored": 0.4611,
+   "shifted": null
+  },
+  {
+   "id": 108,
+   "winding": "T031",
+   "auc": 0.8845,
+   "mirrored": 0.7045,
+   "shifted": 0.6771
+  },
+  {
+   "id": 112,
+   "winding": "T033",
+   "auc": 0.9117,
+   "mirrored": 0.5428,
+   "shifted": 0.4743
+  },
+  {
+   "id": 113,
+   "winding": "T033",
+   "auc": 0.8502,
+   "mirrored": 0.7212,
+   "shifted": 0.6968
+  },
+  {
+   "id": 122,
+   "winding": "T034",
+   "auc": 0.9442,
+   "mirrored": 0.4471,
+   "shifted": 0.4128
+  },
+  {
+   "id": 125,
+   "winding": "T034",
+   "auc": 0.9348,
+   "mirrored": 0.6644,
+   "shifted": 0.6414
+  },
+  {
+   "id": 127,
+   "winding": "T035",
+   "auc": 0.9477,
+   "mirrored": 0.8082,
+   "shifted": 0.5346
+  },
+  {
+   "id": 128,
+   "winding": "T035",
+   "auc": 0.7882,
+   "mirrored": 0.5442,
+   "shifted": 0.4367
+  },
+  {
+   "id": 129,
+   "winding": "T035",
+   "auc": 0.9165,
+   "mirrored": 0.8225,
+   "shifted": 0.5741
+  },
+  {
+   "id": 130,
+   "winding": "T035",
+   "auc": 0.925,
+   "mirrored": 0.8593,
+   "shifted": 0.6969
+  },
+  {
+   "id": 131,
+   "winding": "T036",
+   "auc": 0.9637,
+   "mirrored": 0.7099,
+   "shifted": 0.6607
+  },
+  {
+   "id": 132,
+   "winding": "T036",
+   "auc": 0.9228,
+   "mirrored": 0.7817,
+   "shifted": 0.7209
+  },
+  {
+   "id": 133,
+   "winding": "T035",
+   "auc": 0.9111,
+   "mirrored": 0.662,
+   "shifted": 0.5363
+  },
+  {
+   "id": 134,
+   "winding": "T036",
+   "auc": 0.9111,
+   "mirrored": 0.7897,
+   "shifted": 0.7433
+  },
+  {
+   "id": 135,
+   "winding": "T036",
+   "auc": 0.8709,
+   "mirrored": 0.745,
+   "shifted": 0.4327
+  },
+  {
+   "id": 136,
+   "winding": "T036",
+   "auc": 0.8833,
+   "mirrored": 0.7648,
+   "shifted": 0.7438
+  },
+  {
+   "id": 137,
+   "winding": "T036",
+   "auc": 0.9056,
+   "mirrored": 0.7599,
+   "shifted": 0.6452
+  },
+  {
+   "id": 138,
+   "winding": "T037",
+   "auc": 0.9948,
+   "mirrored": 0.7425,
+   "shifted": 0.7797
+  },
+  {
+   "id": 139,
+   "winding": "T037",
+   "auc": 0.9866,
+   "mirrored": 0.8713,
+   "shifted": 0.7276
+  },
+  {
+   "id": 140,
+   "winding": "T037",
+   "auc": 0.9607,
+   "mirrored": 0.8279,
+   "shifted": 0.5606
+  },
+  {
+   "id": 143,
+   "winding": "T036",
+   "auc": 0.92,
+   "mirrored": 0.7497,
+   "shifted": 0.5282
+  },
+  {
+   "id": 144,
+   "winding": "T036",
+   "auc": 0.9093,
+   "mirrored": 0.7474,
+   "shifted": 0.7535
+  },
+  {
+   "id": 145,
+   "winding": "T037",
+   "auc": 0.8693,
+   "mirrored": 0.6307,
+   "shifted": 0.5912
+  },
+  {
+   "id": 146,
+   "winding": "T037",
+   "auc": 0.889,
+   "mirrored": 0.6624,
+   "shifted": 0.6916
+  },
+  {
+   "id": 147,
+   "winding": "T034",
+   "auc": 0.9464,
+   "mirrored": 0.7658,
+   "shifted": 0.3863
+  },
+  {
+   "id": 148,
+   "winding": "T036",
+   "auc": 0.9795,
+   "mirrored": 0.8218,
+   "shifted": 0.3878
+  },
+  {
+   "id": 149,
+   "winding": "T039",
+   "auc": 0.9456,
+   "mirrored": 0.7646,
+   "shifted": 0.7342
+  },
+  {
+   "id": 150,
+   "winding": "T039",
+   "auc": 0.8452,
+   "mirrored": 0.605,
+   "shifted": 0.6084
+  },
+  {
+   "id": 153,
+   "winding": "T039",
+   "auc": 0.8549,
+   "mirrored": 0.7921,
+   "shifted": 0.6479
+  },
+  {
+   "id": 155,
+   "winding": "T041",
+   "auc": 0.9642,
+   "mirrored": 0.7817,
+   "shifted": 0.6176
+  },
+  {
+   "id": 156,
+   "winding": "T042",
+   "auc": 0.8452,
+   "mirrored": 0.7483,
+   "shifted": 0.5415
+  },
+  {
+   "id": 160,
+   "winding": "T044",
+   "auc": 0.8931,
+   "mirrored": 0.8195,
+   "shifted": 0.4798
+  },
+  {
+   "id": 161,
+   "winding": "T045",
+   "auc": 0.9389,
+   "mirrored": 0.7146,
+   "shifted": 0.547
+  },
+  {
+   "id": 162,
+   "winding": "T046",
+   "auc": 0.9773,
+   "mirrored": 0.6774,
+   "shifted": 0.6162
+  },
+  {
+   "id": 163,
+   "winding": "T046",
+   "auc": 0.978,
+   "mirrored": 0.3726,
+   "shifted": 0.6409
+  },
+  {
+   "id": 165,
+   "winding": "T049",
+   "auc": 0.9361,
+   "mirrored": 0.6978,
+   "shifted": 0.5238
+  },
+  {
+   "id": 169,
+   "winding": "T052",
+   "auc": 0.9382,
+   "mirrored": 0.684,
+   "shifted": null
+  },
+  {
+   "id": 170,
+   "winding": "T060",
+   "auc": 0.9289,
+   "mirrored": 0.6859,
+   "shifted": 0.6938
+  },
+  {
+   "id": 171,
+   "winding": "T062",
+   "auc": 0.9368,
+   "mirrored": 0.7183,
+   "shifted": 0.6749
+  },
+  {
+   "id": 172,
+   "winding": "T062",
+   "auc": 0.9733,
+   "mirrored": 0.7231,
+   "shifted": 0.6823
+  },
+  {
+   "id": 173,
+   "winding": "T073",
+   "auc": 0.9046,
+   "mirrored": 0.6489,
+   "shifted": 0.7139
+  },
+  {
+   "id": 174,
+   "winding": "T078",
+   "auc": 0.9125,
+   "mirrored": 0.8319,
+   "shifted": 0.6403
+  },
+  {
+   "id": 181,
+   "winding": "T080",
+   "auc": 0.9316,
+   "mirrored": 0.5651,
+   "shifted": 0.5481
+  },
+  {
+   "id": 182,
+   "winding": "T080",
+   "auc": 0.9755,
+   "mirrored": 0.7049,
+   "shifted": 0.6751
+  },
+  {
+   "id": 188,
+   "winding": "T080",
+   "auc": 0.9134,
+   "mirrored": 0.6419,
+   "shifted": 0.3914
+  },
+  {
+   "id": 193,
+   "winding": "T080",
+   "auc": 0.9856,
+   "mirrored": 0.9399,
+   "shifted": 0.5714
+  },
+  {
+   "id": 213,
+   "winding": "T077",
+   "auc": 0.9366,
+   "mirrored": 0.7481,
+   "shifted": 0.4614
+  },
+  {
+   "id": 215,
+   "winding": "T077",
+   "auc": 0.9093,
+   "mirrored": 0.6007,
+   "shifted": 0.6863
+  },
+  {
+   "id": 227,
+   "winding": "T071",
+   "auc": 0.9391,
+   "mirrored": 0.8953,
+   "shifted": 0.7075
+  },
+  {
+   "id": 235,
+   "winding": "T065",
+   "auc": 0.8935,
+   "mirrored": 0.5588,
+   "shifted": 0.4911
+  },
+  {
+   "id": 250,
+   "winding": "T062",
+   "auc": 0.9147,
+   "mirrored": 0.7627,
+   "shifted": 0.6448
+  },
+  {
+   "id": 259,
+   "winding": "T061",
+   "auc": 0.9326,
+   "mirrored": 0.6046,
+   "shifted": 0.4465
+  },
+  {
+   "id": 265,
+   "winding": "T059",
+   "auc": 0.9258,
+   "mirrored": 0.474,
+   "shifted": 0.5481
+  },
+  {
+   "id": 288,
+   "winding": "T057",
+   "auc": 0.9464,
+   "mirrored": 0.438,
+   "shifted": 0.5972
+  },
+  {
+   "id": 289,
+   "winding": "T057",
+   "auc": 0.8255,
+   "mirrored": 0.7184,
+   "shifted": 0.7191
+  },
+  {
+   "id": 292,
+   "winding": "T056",
+   "auc": 0.8734,
+   "mirrored": 0.654,
+   "shifted": 0.5425
+  },
+  {
+   "id": 293,
+   "winding": "T056",
+   "auc": 0.8916,
+   "mirrored": 0.8162,
+   "shifted": 0.7075
+  },
+  {
+   "id": 294,
+   "winding": "T056",
+   "auc": 0.9124,
+   "mirrored": 0.64,
+   "shifted": 0.5779
+  },
+  {
+   "id": 307,
+   "winding": "T055",
+   "auc": 0.9635,
+   "mirrored": 0.699,
+   "shifted": 0.542
+  },
+  {
+   "id": 320,
+   "winding": "T052",
+   "auc": 0.9351,
+   "mirrored": 0.616,
+   "shifted": 0.5497
+  },
+  {
+   "id": 333,
+   "winding": "T051",
+   "auc": 0.9391,
+   "mirrored": 0.5768,
+   "shifted": 0.7168
+  },
+  {
+   "id": 335,
+   "winding": "T051",
+   "auc": 0.9367,
+   "mirrored": 0.831,
+   "shifted": 0.7225
+  },
+  {
+   "id": 337,
+   "winding": "T050",
+   "auc": 0.9372,
+   "mirrored": 0.5856,
+   "shifted": 0.5908
+  },
+  {
+   "id": 354,
+   "winding": "T045",
+   "auc": 0.8685,
+   "mirrored": 0.7108,
+   "shifted": 0.4136
+  },
+  {
+   "id": 371,
+   "winding": "T050",
+   "auc": 0.8814,
+   "mirrored": 0.6763,
+   "shifted": 0.5055
+  },
+  {
+   "id": 421,
+   "winding": "T045",
+   "auc": 0.8467,
+   "mirrored": 0.4183,
+   "shifted": 0.4342
+  },
+  {
+   "id": 427,
+   "winding": "T056",
+   "auc": 0.9208,
+   "mirrored": 0.6488,
+   "shifted": 0.5703
+  },
+  {
+   "id": 510,
+   "winding": "T045",
+   "auc": 0.9005,
+   "mirrored": 0.4884,
+   "shifted": 0.6849
+  },
+  {
+   "id": 524,
+   "winding": "T012",
+   "auc": 0.809,
+   "mirrored": 0.6884,
+   "shifted": 0.696
+  },
+  {
+   "id": 535,
+   "winding": "T024",
+   "auc": 0.9455,
+   "mirrored": 0.8933,
+   "shifted": 0.5829
+  },
+  {
+   "id": 555,
+   "winding": "T069",
+   "auc": 0.9029,
+   "mirrored": 0.6609,
+   "shifted": 0.5486
+  },
+  {
+   "id": 563,
+   "winding": "T060",
+   "auc": 0.9134,
+   "mirrored": 0.6245,
+   "shifted": 0.5656
+  }
+ ]
+}

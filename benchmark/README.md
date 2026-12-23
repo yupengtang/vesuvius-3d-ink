@@ -7,7 +7,7 @@ implementation; its number of points (30,905, 18,750 and 10,558) equals the numb
 
 ## Results
 
-"At the surface" is the value at offset 0. "Maximum" is the largest value over the nine offsets, which is more lenient with a 3D prediction.
+"At the surface" is the value at offset 0. "Maximum" takes, for every point, the largest prediction over the nine offsets and scores that; no offset is chosen with the labels.
 
 | Prediction, no mesh used | At the surface | Maximum over -4 to +4 | Source |
 |---|---|---|---|
@@ -44,13 +44,13 @@ So the released file scores higher than the other mesh-free results I found on t
 - The tiles are 5 mm wide and there are six of them. The bootstrap published with ToukoUrsin/ink3d gives an interval of about 0.02 to 0.03 for the difference of two readers,
   so a difference of 0.02 in one column says little. The difference at the surface (0.876 against 0.795) is larger than that.
 - argus-v3 and Reader v3 did not use PHerc0841 for training, according to their authors.
-- The two models of the Vesuvius Challenge team were trained at 2.4 um and run outside their own resolution here.
+- The two models of the Vesuvius Challenge team were trained at 2.4 um and run outside their own resolution here. On the 2.4 um scan the pull request gives stos 0.571 at the surface and 0.610 as the maximum.
 - forrest's ink96 volumes are an earlier release of whole-scan 3D ink for about 50 scans, much faster to compute, and they cover many more scrolls than this dataset:
   https://dl.ash2txt.org/community-uploads/forrest/ink3d/.
 
 ## Reproduce the first row
 
-No GPU is needed. The script downloads the meshes, the labels and the needed part of the released file (about 135 MB) and takes about one minute.
+No GPU is needed, only `pip install "zarr>=3" numpy scipy tifffile imagecodecs s3fs aiohttp huggingface_hub`. The script downloads the meshes, the labels and the needed part of the released file (about 135 MB) and takes about one minute.
 
 ```bash
 python benchmark/surface_benchmark_0841.py released cache out.json hf://datasets/yupengtang/vesuvius-3d-ink/PHerc0841.zarr/1
