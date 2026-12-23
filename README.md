@@ -2,10 +2,20 @@
 
 Yupeng Tang
 
+![The same surface of PHerc0211 read three ways](figures/compare_PHerc0211.png)
+
+**The same surface of PHerc0211 read three ways.** Top: the usual way, a 2D reader (argus-v3) run on a traced surface. Middle: this work, computed in 3D without any surface. Bottom: ink96, the earlier public 3D ink volumes by forrest, which cover about 50 scans.
+Ink of PHerc0211 was not used to choose the settings of this method. The middle panel uses the same reader as the top one, so the two are expected to agree where the sheets are followed correctly. Both volumes are read at the same depth with the same contrast rule; other depths do not make the ink96 panel clearer ([benchmark/README.md](benchmark/README.md)).
+The surface is the public segment `20261028201525` by Priyank Aranke (z 7538 to 9311), shown whole.
+
 This program predicts ink directly in the CT volume of a Herculaneum scroll, or in a z range of it, without a segmentation and without a mesh. Ink is usually read on renders of traced surfaces, so every new or corrected surface needs a new
 render and a new model run. Here the volume is processed once, and the result is a 3D ink volume on the voxel grid of the CT. Ink on any surface traced on the same CT volume, within the computed range, can then be read from it without running a model.
 
 Ink volumes of PHerc1447 (below its reserved third), PHerc0841 (the whole scroll) and parts of PHerc0211 (2,560 slices) and PHerc0343 (2,048 slices), stored at half resolution, can be downloaded here: https://huggingface.co/datasets/yupengtang/vesuvius-3d-ink.
+
+![The same place on PHerc0841 read three ways](figures/compare_PHerc0841.png)
+
+The same comparison on a part of segment w00 of PHerc0841. The settings of the method were chosen on ink labels of this scroll and of PHerc1447.
 
 On the public PHerc0841 benchmark of villa pull request [#2877](https://github.com/ScrollPrize/villa/pull/2877) (60,213 points, mean AUC of three segments), the downloadable half-resolution file gives:
 
@@ -70,14 +80,12 @@ The usual way traces a surface first, renders it and runs the 2D reader on the r
 
 ![PHerc0343: argus-v3 on the segmented surface, and this method](figures/side_PHerc0343.png)
 
-**PHerc0211**
-
-![PHerc0211: argus-v3 on the segmented surface, and this method](figures/side_PHerc0211.png)
+PHerc0211 is shown at the top of this page.
 
 The surfaces are the public segments `20261007213123` of PHerc0343 (z 9512 to 10999) and `20261028201525` of PHerc0211 (z 7537 to 9310), shown whole. Neither of these two CT volumes is in the training data of argus-v3; PHerc0343P, which is in it, is a separate object with its own scan (TRAINING_DATA.md).
 The settings of the lift were chosen on PHerc0841 and PHerc1447 only. The constants of the umbilicus script were chosen on CT slices of 12 scrolls, PHerc0211 among them, without any ink information.
-The upper panel is the argus-v3 render published with the segment in the Vesuvius Challenge open data. The segment of PHerc0343 is by Erwin Nieuwlaar and the segment of PHerc0211 is by Priyank Aranke, both from their First Letters Prize submissions (CC BY-NC 4.0, see THIRD_PARTY.md).
-The two panels agree with a pixel correlation of 0.857 (PHerc0343) and 0.859 (PHerc0211); a mirrored or sideways shifted panel gives 0.01 to 0.27.
+The upper panel, and the top panel of the first figure, is the argus-v3 render published with the segment in the Vesuvius Challenge open data. The segment of PHerc0343 is by Erwin Nieuwlaar and the segment of PHerc0211 is by Priyank Aranke, both from their First Letters Prize submissions (CC BY-NC 4.0, see THIRD_PARTY.md).
+In runs on the segments alone the two readings agree with a pixel correlation of 0.857 (PHerc0343) and 0.859 (PHerc0211); a mirrored or sideways shifted panel gives 0.01 to 0.27.
 Differences are largest between the two vertical breaks of the PHerc0211 surface and in the torn parts of PHerc0343 (WRITEUP.md).
 
 **PHerc0841**

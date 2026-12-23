@@ -66,3 +66,19 @@ python benchmark/surface_benchmark_0841.py lift cache lift.json umbilicus/umb_PH
 ```
 
 The ink96 volumes need the `volcomp-zarr` codec from https://github.com/SuperOptimizer/volume-compressor and `CODEC=volcomp` in the environment.
+
+## The same surface read from two volumes
+
+`figures/compare_PHerc0211.png` and `figures/compare_PHerc0841.png` show one surface read from the released volume and from the ink96 volume of forrest (ink96-im1-14000 for PHerc0211, ink96-im1-last for PHerc0841), next to the argus-v3 map of the open data.
+Both volumes are read in the same way: the mean of -2 to +2 CT voxels along the normal, at two CT voxels per pixel, stretched from the 2nd to the 99.5th percentile of the panel.
+
+To see whether another depth suits ink96 better, I read it at every offset from -6 to +6 voxels, and as mean and maximum over several slabs, among them the maximum over -1 to +5 that its author uses. The table gives the pixel correlation with the argus-v3 map.
+
+| Surface | released volume | released volume, mirrored | ink96, slab of the figure | ink96, best of all readings | ink96, maximum over -1 to +5 |
+|---|---|---|---|---|---|
+| PHerc0211, 20261028201525 | 0.869 | 0.041 | 0.318 | 0.321 | 0.298 |
+| PHerc0841, w00 | 0.801 | 0.022 | 0.316 | 0.320 | 0.305 |
+
+The released volume is made with argus-v3 too, so this correlation favours it. For scores against ink labels see the table at the top. ink96 covers about 50 scans in one pass without overlap between its windows, and its author describes the seams that are visible in the figures.
+
+`compare_volumes.py` makes the maps. It needs the output of `ink_on_surface.py` and the `volcomp_zarr` codec from https://github.com/SuperOptimizer/volume-compressor.
