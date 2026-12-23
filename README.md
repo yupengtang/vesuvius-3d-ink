@@ -84,7 +84,11 @@ VC3D can open an ink volume from its address, without a download, and show it ov
 2. Choose File > Attach Remote Zarr..., paste `https://huggingface.co/datasets/yupengtang/vesuvius-3d-ink/resolve/main/PHerc0841.zarr` and click Open.
 3. Select the CT again as the main volume, then choose the ink under "Overlay volume" in the Overlay panel.
 
-I checked this with the loading and overlay functions of the VC3D source of 22 December 2026 (villa commit `71b92c0c`): the ink lies on the CT without an offset. I did not go through the menus of the program itself; their names are taken from the source.
+![PHerc0211 in VC3D, with the ink volume switched on and off](figures/vc3d_PHerc0211.jpg)
+
+This is the Windows build of VC3D of 22 December 2026 (villa commit `71b92c0c`). The CT and the ink were both opened from their public addresses. Left: the public segment `20261028201525` by Priyank Aranke. Right: two slices through the CT. The ink lies along the papyrus sheets. In the picture the overlay window is 90 to 255 and the ink is averaged over 2 layers on each side of the surface.
+
+I opened the files through the program's control interface (`--agent-bridge`), so the menu names above are taken from the source code.
 `vc_render_tifxyz` of that version does not open these files, because it always asks for level 0. Use `ink_on_surface.py` instead.
 
 ## Many windings at once
