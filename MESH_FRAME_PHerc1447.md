@@ -7,6 +7,19 @@ frame of volume 20250521151220 (8.64 um). They are good meshes in another frame.
 papyrus sheets of the current volume to about one voxel. This note gives the evidence, the full matrices, the checks, the list of
 objects and what the corrected meshes show. `tools/fix_mesh_frame.py` applies the matrices to a tifxyz mesh.
 
+## Earlier and parallel work
+
+That these meshes do not fit the volume was reported before this note:
+
+- kadenpool, villa issue [#1730](https://github.com/ScrollPrize/villa/issues/1730) (8 September 2026): the same eleven segments are dated before the scan they
+  name, eight of them run past the end of the volume, and they were probably traced on an earlier scan.
+- CVasilopoulos, in villa issue [#1875](https://github.com/ScrollPrize/villa/issues/1875) (24 September 2026): of the ten, only 7.5 to 56.7 % of the cells lie on scan data; 20250502205333 has 100 % there.
+- Mickey123123, [vesuvius-mesh-rescue](https://github.com/Mickey123123/vesuvius-mesh-rescue) (21 December 2026): registered all eleven to the CT with a separate method, two days before
+  this note was published, and offers the corrected meshes for download with a viewer. I learned of it after publishing this note.
+
+This note adds the matrices for direct use, the finding that 20250502205333 is misplaced although all of its cells lie on scan data, the
+sweep over all public meshes, and checks against the CT normals, the m7 surface prediction and a second implementation.
+
 ## The meshes
 
 Target volume: `s3://vesuvius-challenge-open-data/PHerc1447/volumes/20250521151220-8.640um-1.2m-116keV-masked.zarr`.
@@ -29,7 +42,7 @@ Each mesh is the folder `s3://vesuvius-challenge-open-data/PHerc1447/segments/<s
 
 Valid points are grid points of the tifxyz that are not -1 (scale 0.05 as published, one point per 20 voxels of the older frame,
 about 18.2 voxels of the current volume; the script writes the matching scale 0.0548). The area is the sum of the grid cells with four
-valid corners, in voxels of the current volume times 8.64 um. In total the eleven corrected meshes cover 38.34 cm2 (the ten: 34.98 cm2).
+valid corners, in voxels of the current volume times 8.64 um. In total the eleven corrected meshes have an area of 38.34 cm2 (the ten: 34.98 cm2). Some of them overlap each other, so the area of distinct sheet is smaller.
 Read as published at 8.64 um they would measure 46.10 cm2, because their coordinates count voxels of about 7.88 um, not 8.64 um.
 
 ## What is wrong as published
@@ -182,7 +195,8 @@ two columns show different slices because the transform flips z. The figures wer
 
 Reader v3 was run on all eleven corrected meshes, over the whole mesh, on 17 CT layers sampled along the normal (-8 to +8 voxels), in
 both layer orders and both mirror directions. The renders show papyrus: fibre texture, cracks and isolated ink-like marks. On the four meshes I examined closely
-(20250502180748, 20250502183421, 20250502185519, 20250502205333) I found no rows of letters. All eleven lie below the highest third of
+(20250502180748, 20250502183421, 20250502185519, 20250502205333) I found no rows of letters. The released 3D ink volume of PHerc1447, read on the
+ten meshes, shows many bright patches and bars along the fibres and no writing either, so bright values there should not be taken for text. All eleven lie below the highest third of
 the volume (z 16198 and above): the ten at z 3029 to 7199, 20250502205333 at z 11242 to 14312.
 
 ## Related files

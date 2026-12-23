@@ -5,16 +5,32 @@ Yupeng Tang
 This program predicts ink directly in the CT volume of a Herculaneum scroll, or in a z range of it, without a segmentation and without a mesh. Ink is usually read on renders of traced surfaces, so every new or corrected surface needs a new
 render and a new model run. Here the volume is processed once, and the result is a 3D ink volume on the voxel grid of the CT. Ink on any surface traced on the same CT volume, within the computed range, can then be read from it without running a model.
 
-Ink volumes of PHerc1447 (below its reserved third), PHerc0841 (z 0 to 16895, the rest in progress) and parts of PHerc0211 (2,560 slices) and PHerc0343 (2,048 slices), stored at half resolution, can be downloaded here: https://huggingface.co/datasets/yupengtang/vesuvius-3d-ink.
+Ink volumes of PHerc1447 (below its reserved third), PHerc0841 (the whole scroll) and parts of PHerc0211 (2,560 slices) and PHerc0343 (2,048 slices), stored at half resolution, can be downloaded here: https://huggingface.co/datasets/yupengtang/vesuvius-3d-ink.
 
-On public ink labels the method works about as well as the same reader run on the segmented surface:
+On the public PHerc0841 benchmark of villa pull request [#2877](https://github.com/ScrollPrize/villa/pull/2877) (60,213 points, mean AUC of three segments), the downloadable half-resolution file gives:
+
+| Prediction | Mesh used | At the surface | Maximum over -4 to +4 voxels |
+|---|---|---|---|
+| **released file of this work** | no | **0.876** | **0.878** |
+| ToukoUrsin/ink3d, argus-v3 (its author's number) | no | 0.795 | 0.855 |
+| yuichi916/vesuvius-ink3d (its author's number) | no | not given | 0.828 |
+| ericnyt/vesuvius-3d-recto-stos (its author's number) | no | 0.750 | 0.812 |
+| ink96-im1-last volume by forrest | no | 0.667 | 0.677 |
+| official 3D model `scrollprize/stos` (number of the pull request) | no | 0.550 | 0.546 |
+| argus-v3 map of the open data | yes | 0.885 | |
+| Reader v3 map of the open data | yes | 0.874 | |
+
+The settings of this method were chosen on labels of PHerc0841 and PHerc1447, so this is not an independent test. All rows, the caveats and a script that repeats the first row in about a minute without a GPU are in
+[benchmark/README.md](benchmark/README.md).
+
+On a larger set of public ink labels of two scrolls, pooled over all labelled pixels, the method works about as well as the same reader run on the segmented surface:
 
 | Pooled pixel AUC, reader argus-v3 | PHerc0841 | PHerc1447 |
 |---|---|---|
 | this method, no mesh | 0.882 | 0.818 |
 | the reader on the segmented surface (usual way) | 0.883 | 0.825 |
 
-The average precision is 0.016 (PHerc0841) and 0.036 (PHerc1447) lower. WRITEUP.md and section 13 of ABLATIONS.md give all values, per region and for a second reader.
+The average precision is 0.016 (PHerc0841) and 0.036 (PHerc1447) lower, and one small region at a break of the sheet on w058 is clearly worse (0.70 against 0.86). WRITEUP.md and section 13 of ABLATIONS.md give all values, per region and for a second reader.
 
 Every prediction comes from one crop of 256 x 256 x 256 voxels (2.40 mm at 9.362 um, 2.21 mm at 8.64 um) and from the direction of the umbilicus.
 The default reader is argus-v3 (ruiconte), a public weight average of four fine-tunes of Reader v3 (domenicor046). Reader v3 can be selected instead. The method is described in [WRITEUP.md](WRITEUP.md).
@@ -48,6 +64,15 @@ Differences are largest between the two vertical breaks of the PHerc0211 surface
 Part of segment w00 of PHerc0841 (z 13641 to 15814) and of winding w058 of PHerc1447 (z 13081 to 14494, below the reserved third). The third panel is read from the released level-1 volumes. White in the labels is ink, grey is
 labelled as no ink, black is not labelled; the PHerc1447 labels are by YoussefMoNader. Every ink panel is stretched from its own 2nd to its own 99.5th percentile. Both windings of PHerc1447 in full are shown in WRITEUP.md.
 
+## Related work
+
+Several people released mesh-free 3D ink tools for this scan resolution in December 2026, most of them before this one, and the idea of reading a sheet inside a CT crop with a 2D reader is not new here:
+[Grudgeboy/incrop-3d-ink](https://github.com/Grudgeboy/incrop-3d-ink), [ericnyt/vesuvius-3d-recto-stos](https://github.com/ericnyt/vesuvius-3d-recto-stos),
+[yuichi916/vesuvius-ink3d](https://github.com/yuichi916/vesuvius-ink3d), [AmfixXx/vesuvius-local-3d-ink](https://github.com/AmfixXx/vesuvius-local-3d-ink) (all 13 December) and
+[ToukoUrsin/ink3d](https://github.com/ToukoUrsin/ink3d) (22 December). Their repositories hold the code; I found no ink volumes to download there. forrest released whole-scan 3D ink volumes of about 50 scans in October 2026
+([ink96](https://dl.ash2txt.org/community-uploads/forrest/ink3d/)), PHerc1447, PHerc0841 and PHerc0211 among them, made with a 3D network.
+What this work adds is a set of volumes that can be downloaded and that score about as high as the 2D reader on the mesh, and a run time of about 0.5 s per crop, which makes a whole scroll practical.
+
 ## Files
 
 | File | Purpose |
@@ -62,8 +87,9 @@ labelled as no ink, black is not labelled; the PHerc1447 labels are by YoussefMo
 | `tests/` | tests, no GPU needed |
 | `TRAINING_DATA.md`, `training_regions.csv` | training data, with all volumes and regions |
 | `THIRD_PARTY.md`, `LICENSE`, `CHECKLIST.md` | licences, and the rules of the 3D Ink Detection Prize mapped to files |
+| `benchmark/` | the public PHerc0841 surface benchmark: results, comparison with other methods, script |
 | `ABLATIONS.md`, `ablations/` | measured ablations of the lift (what matters for mesh-free 3D ink), with the result files and the scoring scripts |
-| `MESH_FRAME_PHerc1447.md`, `tools/fix_mesh_frame.py`, `figures/slice_*.png`, `data/mesh_frame_sweep.tsv` | eleven PHerc1447 meshes published in an older frame: evidence, matrices and the script that corrects them |
+| `MESH_FRAME_PHerc1447.md`, `tools/fix_mesh_frame.py`, `figures/slice_*.png`, `data/mesh_frame_sweep.tsv` | eleven PHerc1447 meshes published in an older frame: earlier reports by others, evidence, matrices and the script that corrects them |
 
 ## Installation
 

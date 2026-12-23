@@ -1,0 +1,68 @@
+# The public PHerc0841 surface benchmark
+
+DeepakEz proposed a fixed benchmark for 3D ink models in villa pull request [#2877](https://github.com/ScrollPrize/villa/pull/2877): 60,213 points on three
+segments of PHerc0841 with public human-checked ink labels, read in the prediction volume at offsets of -4 to +4 voxels along the surface normal. The score is the mean
+of the three segment AUCs. `surface_benchmark_0841.py` follows its points, tiles, normals, offsets and AUC on the 9.366 um side. It is a separate
+implementation; its number of points (30,905, 18,750 and 10,558) equals the number in the pull request on every segment.
+
+## Results
+
+"At the surface" is the value at offset 0. "Maximum" is the largest value over the nine offsets, which is more lenient with a 3D prediction.
+
+| Prediction, no mesh used | At the surface | Maximum over -4 to +4 | Source |
+|---|---|---|---|
+| **released file `PHerc0841.zarr/1`, half resolution** | **0.876** | **0.878** | this script |
+| lift at full resolution, argus-v3 | 0.875 | 0.878 | this script |
+| lift at full resolution, Reader v3 | 0.854 | 0.858 | this script |
+| [ToukoUrsin/ink3d](https://github.com/ToukoUrsin/ink3d), argus-v3 | 0.795 | 0.855 | its author |
+| [ToukoUrsin/ink3d](https://github.com/ToukoUrsin/ink3d), Reader v3 | 0.791 | 0.850 | its author |
+| [yuichi916/vesuvius-ink3d](https://github.com/yuichi916/vesuvius-ink3d), Reader v3 (submitted setting) | not given | 0.826 | its author |
+| [yuichi916/vesuvius-ink3d](https://github.com/yuichi916/vesuvius-ink3d), Reader v4 (other method) | not given | 0.828 | its author |
+| [ericnyt/vesuvius-3d-recto-stos](https://github.com/ericnyt/vesuvius-3d-recto-stos), argus-v3 | 0.750 | 0.812 | its author |
+| [Grudgeboy/incrop-3d-ink](https://github.com/Grudgeboy/incrop-3d-ink), Reader v3 | 0.687 | 0.808 | measured by ToukoUrsin |
+| ink96-im1-last (forrest, October 2026) | 0.667 | 0.677 | this script |
+| ink96-im1-14000 (forrest, October 2026) | 0.642 | 0.649 | this script |
+| `scrollprize/ink_3d_dino_guided` on 256-voxel crops | 0.603 | 0.598 | this script |
+| `scrollprize/stos` | 0.550 | 0.546 | the pull request |
+
+The usual way, a 2D reader on renders of the segmented surface, gives one value per point. These are the maps published in the open data:
+
+| 2D map on the mesh | AUC at the same points |
+|---|---|
+| argus-v3, tiles of 384 | 0.885 |
+| Reader v3, tiles of 384 | 0.874 (0.875 in the pull request) |
+| Reader v4, tiles of 384 | 0.848 |
+| ink9um-hybrid3d2d, tiles of 128 | 0.754 |
+
+So the released file scores higher than the other mesh-free results I found on these points, and about as high as the readers on the mesh. argus-v3 on the mesh is still
+0.007 to 0.009 higher. On the three segments the released file has 0.903, 0.886 and 0.845 (maximum), and `results_0841.json` holds the values at every offset.
+
+## How to read the numbers
+
+- The settings of the lift were chosen on ink labels of PHerc0841 and PHerc1447, and those labels overlap the six tiles of this benchmark. This is therefore not an independent test.
+  The authors of ToukoUrsin/ink3d state the same for their settings.
+- The tiles are 5 mm wide and there are six of them. The bootstrap published with ToukoUrsin/ink3d gives an interval of about 0.02 to 0.03 for the difference of two readers,
+  so a difference of 0.02 in one column says little. The difference at the surface (0.876 against 0.795) is larger than that.
+- argus-v3 and Reader v3 did not use PHerc0841 for training, according to their authors.
+- The two models of the Vesuvius Challenge team were trained at 2.4 um and run outside their own resolution here.
+- forrest's ink96 volumes are an earlier release of whole-scan 3D ink for about 50 scans, much faster to compute, and they cover many more scrolls than this dataset:
+  https://dl.ash2txt.org/community-uploads/forrest/ink3d/.
+
+## Reproduce the first row
+
+No GPU is needed. The script downloads the meshes, the labels and the needed part of the released file (about 135 MB) and takes about one minute.
+
+```bash
+python benchmark/surface_benchmark_0841.py released cache out.json hf://datasets/yupengtang/vesuvius-3d-ink/PHerc0841.zarr/1
+```
+
+The other modes: `maps` for the 2D maps, `lift` for the method itself (GPU), and `full` for any other full-resolution ink volume on this CT volume:
+
+```bash
+python benchmark/surface_benchmark_0841.py maps cache maps.json argus-v3 reader-v3 reader-v4 hybrid3d2d
+python benchmark/surface_benchmark_0841.py lift cache lift.json umbilicus/umb_PHerc0841.json \
+  flip_w=true,mirror=false,rot180=true,step=4,tile=256,anch=0.03,weigh=true,smax=96,cg=30,fmad=true 0.1875 \
+  argusv3=weights/argus-v3.pth readerv3=weights/reader-v3.pth
+```
+
+The ink96 volumes need the `volcomp-zarr` codec from https://github.com/SuperOptimizer/volume-compressor and `CODEC=volcomp` in the environment.
