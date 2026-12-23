@@ -1,0 +1,19 @@
+{
+ "shape": [
+  2660,
+  6780
+ ],
+ "pixels": 658850,
+ "correlation": 0.857,
+ "auc_for_render_ge_128": 0.946,
+ "share_render_ge_128": 0.189,
+ "correlation_mirrored": 0.077,
+ "correlation_shifted": {
+  "-2100": 0.043,
+  "-1400": 0.1,
+  "-700": 0.257,
+  "700": 0.269,
+  "1400": 0.093,
+  "2100": 0.067
+ }
+}

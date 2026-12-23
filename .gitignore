@@ -1,0 +1,4 @@
+weights/*.pth
+*.part
+__pycache__/
+*.zarr
