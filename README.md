@@ -63,6 +63,17 @@ python ink_on_surface.py https://vesuvius-challenge-open-data.s3.us-east-1.amazo
 
 This public segment touches 2.8 GB of the ink volume; with the download it took 101 seconds on a cluster login node. On the benchmark points of the segment the map has an AUC of 0.918.
 
+## As an overlay in VC3D
+
+VC3D can open an ink volume from its address, without a download, and show it over the CT:
+
+1. Open or create a project and attach the CT of the scroll at full resolution.
+2. Choose File > Attach Remote Zarr..., paste `https://huggingface.co/datasets/yupengtang/vesuvius-3d-ink/resolve/main/PHerc0841.zarr` and click Open.
+3. Select the CT again as the main volume, then choose the ink under "Overlay volume" in the Overlay panel.
+
+I checked this with the loading and overlay functions of the VC3D source of 22 December 2026 (villa commit `71b92c0c`): the ink lies on the CT without an offset. I did not go through the menus of the program itself; their names are taken from the source.
+`vc_render_tifxyz` of that version does not open these files, because it always asks for level 0. Use `ink_on_surface.py` instead.
+
 ## Many windings at once
 
 ![Ink on eight windings of PHerc0841, read from the released volume](figures/strip_PHerc0841_T034-T041.png)
