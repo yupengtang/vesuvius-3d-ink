@@ -49,6 +49,35 @@ So the released file scores higher than the other mesh-free results I found on t
 - forrest's ink96 volumes are an earlier release of whole-scan 3D ink for about 50 scans, much faster to compute, and they cover many more scrolls than this dataset:
   https://dl.ash2txt.org/community-uploads/forrest/ink3d/.
 
+## A test on a scroll that was not used for any setting (PHerc0846A)
+
+The settings were chosen on PHerc0841 and PHerc1447, so I tested them once on a third scroll. The points are the 28 tiles (7 sheets, 40,000 points each) that the author of
+ToukoUrsin/ink3d selected from the labels and meshes of [HercUeNet](https://github.com/jeff-j-chen/HercUeNet) (MIT). The plan is in the header of `label_test_0846A.py` and was written before any result was seen.
+The settings are those of the released volumes, and the umbilicus comes from `umb_from_ct.py`. The values are means of the AUC of the seven sheets.
+
+| Prediction | Mesh used | At the surface | Maximum over -4 to +4 | Blank papyrus called ink when 80 % of the ink is found |
+|---|---|---|---|---|
+| **lift, argus-v3 (released settings)** | no | **0.638** | 0.619 | 0.65 |
+| lift, Reader v3 | no | 0.612 | 0.602 | 0.70 |
+| ToukoUrsin/ink3d, Reader v3 (its author's number) | no | 0.565 | 0.630 | |
+| ToukoUrsin/ink3d, argus-v3 (its author's number) | no | 0.559 | 0.607 | |
+| argus-v3, tiles of 256 every 128 | yes | 0.738 | | 0.48 |
+| argus-v3, tiles of 384 | yes | 0.755 | | 0.43 |
+| Reader v3, tiles of 256 every 128 | yes | 0.710 | | 0.53 |
+| Reader v3, tiles of 384 | yes | 0.727 | | 0.50 |
+
+This scroll is compressed, and the readers do worse on it with a mesh too. The lift loses 0.10 to 0.12 against the mesh here, much more than on PHerc0841. After the test I looked for the reason. In about half of the 28 tiles
+the sheet runs almost along the direction from the umbilicus (the cosine between that direction and the sheet normal is below 0.25), so the umbilicus says little about which side of the sheet is the recto. In several of these tiles the
+lift is far below the mesh, but it also loses in some tiles where the direction is clear. In strongly compressed parts of a scroll the volumes should therefore be trusted less.
+`results_0846A.json` holds the values of every sheet and tile.
+
+To repeat it, build the points and windows with `bench/clean/build_846a.py` and `bench/clean/control2d.py prep` of ToukoUrsin/ink3d, then run on a GPU:
+
+```bash
+PYTHONPATH=.:benchmark python benchmark/label_test_0846A.py POINTS WINDOWS benchmark/umb_PHerc0846A.json out.json \
+  argus-v3=weights/argus-v3.pth reader-v3=weights/reader-v3.pth
+```
+
 ## Reproduce the first row
 
 No GPU is needed, only `pip install "zarr>=3" numpy scipy tifffile imagecodecs s3fs aiohttp huggingface_hub`. The script downloads the meshes, the labels and the needed part of the released file (about 135 MB) and takes about one minute.

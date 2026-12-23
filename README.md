@@ -40,7 +40,9 @@ On the public PHerc0841 benchmark of villa pull request [#2877](https://github.c
 | Reader v3 map of the open data | yes | 0.874 | |
 | Reader v5, run by me on the same meshes | yes | 0.874 | |
 
-The settings of this method were chosen on labels of PHerc0841 and PHerc1447, so this is not an independent test. All rows, the caveats and a script that repeats the first row in about a minute without a GPU are in
+The settings of this method were chosen on labels of PHerc0841 and PHerc1447, so this is not an independent test.
+
+I also ran one test on a scroll that was not used for any setting, PHerc0846A (public labels of HercUeNet, 7 sheets, 280,000 points). The plan was written down first and the test was run once with the released settings. The scroll is compressed and hard for every reader. Without a mesh the mean AUC is 0.638 at the surface and 0.619 as the maximum over -4 to +4 voxels; ToukoUrsin/ink3d has 0.565 and 0.630 on the same points (its author's numbers). argus-v3 on the traced mesh has 0.738 to 0.755, so on this scroll a good mesh is clearly better. Details are in the benchmark folder. All rows, the caveats and a script that repeats the first row in about a minute without a GPU are in
 [benchmark/README.md](benchmark/README.md).
 
 On a larger set of public ink labels of two scrolls, pooled over all labelled pixels, the method works about as well as the same reader run on the segmented surface:
@@ -131,7 +133,7 @@ Several people released mesh-free 3D ink tools for this scan resolution in Decem
 and [laoniandisko/atlas-ink-3d](https://github.com/laoniandisko/atlas-ink-3d). They report scores on other test sets, so they are not in the table above. As of 23 December 2026 I found no ink volumes to download in any of these repositories. forrest released whole-scan 3D ink volumes of about 50 scans in October 2026
 ([ink96](https://dl.ash2txt.org/community-uploads/forrest/ink3d/)), PHerc1447, PHerc0841 and PHerc0211 among them, made with a 3D network.
 The Vesuvius Challenge open data also holds 3D ink prediction volumes of PHerc. Paris 4, made from its high-resolution scan.
-What this work adds is a set of volumes for scans of 8.6 to 9.4 um that can be downloaded and that score about as high as the 2D reader on the mesh, and a run time of about 0.5 s per crop on a 48 GB slice of an RTX PRO 6000 (Blackwell), which makes a whole scroll practical (about 32 GPU hours for PHerc0841).
+What this work adds is a set of volumes for scans of 8.6 to 9.4 um that can be downloaded and that score about as high on PHerc0841 as the 2D reader on the mesh, and a run time of about 0.5 s per crop on a 48 GB slice of an RTX PRO 6000 (Blackwell), which makes a whole scroll practical (about 32 GPU hours for PHerc0841).
 
 ## Files
 
