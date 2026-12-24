@@ -49,7 +49,35 @@ So the released file scores higher than the other mesh-free results I found on t
 - forrest's ink96 volumes are an earlier release of whole-scan 3D ink for about 50 scans, much faster to compute, and they cover many more scrolls than this dataset:
   https://dl.ash2txt.org/community-uploads/forrest/ink3d/.
 
-## A test on a scroll that was not used for any setting (PHerc0846A)
+## A test on letters of three scrolls that were not used for any setting (PHerc0139, PHerc0814, PHerc1451)
+
+On 23 December GreenTomato5 published letter labels of four scrolls ([herculaneum-strips](https://huggingface.co/datasets/GreenTomato5/herculaneum-strips), labels MIT). PHerc0139, PHerc0814 and PHerc1451 were not used for any setting of this method.
+The plan is in the headers of `label_test_letters_prep.py` and `label_test_letters.py` and was written before any score was computed. The letters were taken in a random order until the test needed 3,000 crops per scroll, and each scroll was run once with the released settings.
+"Mean of the letters" is the AUC of ink against background inside the box of one letter, averaged over the letters.
+
+| Scroll | Letters | Mean of the letters, no mesh | Mean of the letters, on the mesh | Difference (95 % interval) | All pixels, no mesh | All pixels, on the mesh |
+|---|---|---|---|---|---|---|
+| PHerc0139 | 63 of 200 | **0.839** | 0.855 | -0.017 (-0.026 to -0.006) | 0.835 | 0.859 |
+| PHerc0814 | 96 of 110 | **0.868** | 0.880 | -0.013 (-0.023 to -0.003) | 0.844 | 0.850 |
+| PHerc1451 | 11 of 11 | **0.734** | 0.742 | -0.008 (-0.043 to +0.029) | 0.673 | 0.663 |
+
+Both columns use argus-v3. It was trained on labelled parts of PHerc0139 and PHerc0814, and these may include some of the letters. So the test does not show how the reader does on a new scroll. It shows how much of the reader is kept when it is run without a mesh.
+PHerc1451 is not in the training data of argus-v3, but it has only 11 letters, drawn by hand on faint ink, and its interval is wide. The labels of the other two scrolls were made from the output of other ink models.
+For the mesh the layers were read in both orders, plain and mirrored, and the best of the four was taken.
+
+![The first ten letters of the random order of PHerc0139 and PHerc0814](../figures/letters_0139_0814.png)
+
+The picture shows the first ten letters of the random order of two scrolls; none was picked by eye. The contrast of each box is stretched.
+`results_letters.json` holds the values of every letter. To repeat it on a GPU, for example for PHerc0814:
+
+```bash
+python benchmark/label_test_letters_prep.py PHerc0814_batch1_main_tifxyz_labels.zip points PHerc0814
+PYTHONPATH=.:benchmark python benchmark/label_test_letters.py points PHerc0814 \
+  s3://vesuvius-challenge-open-data/PHerc0814/volumes/20250804134230-9.362um-1.2m-113keV-masked.zarr/0 \
+  benchmark/umb_PHerc0814.json out.json weights/argus-v3.pth
+```
+
+## A test on a compressed scroll that was not used for any setting (PHerc0846A)
 
 The settings were chosen on PHerc0841 and PHerc1447, so I tested them once on a third scroll. The points are the 28 tiles (7 sheets, 40,000 points each) that the author of
 ToukoUrsin/ink3d selected from the labels and meshes of [HercUeNet](https://github.com/jeff-j-chen/HercUeNet) (MIT). The plan is in the header of `label_test_0846A.py` and was written before any result was seen.

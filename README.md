@@ -42,7 +42,9 @@ On the public PHerc0841 benchmark of villa pull request [#2877](https://github.c
 
 The settings of this method were chosen on labels of PHerc0841 and PHerc1447, so this is not an independent test.
 
-I also ran one test on a scroll that was not used for any setting, PHerc0846A (public labels of HercUeNet, 7 sheets, 280,000 points). The plan was written down first and the test was run once with the released settings. The scroll is compressed and hard for every reader. Without a mesh the mean AUC is 0.638 at the surface and 0.619 as the maximum over -4 to +4 voxels; ToukoUrsin/ink3d has 0.565 and 0.630 on the same points (its author's numbers). argus-v3 on the traced mesh has 0.738 to 0.755, so on this scroll a good mesh is clearly better. Details are in the benchmark folder. All rows, the caveats and a script that repeats the first row in about a minute without a GPU are in
+The settings were chosen on PHerc0841 and PHerc1447, so I also tested the method on letters of scrolls that were not used for any setting. The labels are by GreenTomato5 (23 December), the plan was written down first, and each scroll was run once. On 63 letters of PHerc0139 the mean AUC per letter is 0.839 without a mesh and 0.855 with the same reader on the mesh. On 96 letters of PHerc0814 it is 0.868 and 0.880, and on the 11 letters of PHerc1451 0.734 and 0.742. argus-v3 itself was trained on parts of PHerc0139 and PHerc0814, so this shows how much is kept without a mesh, not how the reader does on a new scroll.
+
+A second test is on a compressed scroll that was not used for any setting either, PHerc0846A (public labels of HercUeNet, 7 sheets, 280,000 points). The plan was written down first and the test was run once with the released settings. The scroll is compressed and hard for every reader. Without a mesh the mean AUC is 0.638 at the surface and 0.619 as the maximum over -4 to +4 voxels; ToukoUrsin/ink3d has 0.565 and 0.630 on the same points (its author's numbers). argus-v3 on the traced mesh has 0.738 to 0.755, so on this scroll a good mesh is clearly better. Details are in the benchmark folder. All rows, the caveats and a script that repeats the first row in about a minute without a GPU are in
 [benchmark/README.md](benchmark/README.md).
 
 On a larger set of public ink labels of two scrolls, pooled over all labelled pixels, the method works about as well as the same reader run on the segmented surface:
@@ -176,7 +178,7 @@ python tests/test_ink_on_surface.py # ink_on_surface.py on a synthetic volume wi
 python tests/test_fix_mesh_frame.py # mesh frame script on a synthetic mesh: matrices, missing points, round trip
 ```
 
-The five tests end with `ALL OK`. `constraints.txt` fixes the indirect dependencies as well.
+The five tests end with `ALL OK`. On 23 December I went through these steps with a fresh clone and an empty Python environment. A box of 256 x 768 x 768 voxels of PHerc0211, computed again with `run_scroll.sh`, was equal to the published volume up to rounding. `constraints.txt` fixes the indirect dependencies as well.
 
 ## Running
 

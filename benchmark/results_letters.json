@@ -1,0 +1,1282 @@
+{
+ "0139": {
+  "scroll": "PHerc0139",
+  "letters": 63,
+  "pixels": 1732794,
+  "all_pixels": {
+   "lift, surface": 0.8353,
+   "lift, maximum": 0.8304,
+   "mesh": 0.8588,
+   "mesh view 0": 0.5293,
+   "mesh view 1": 0.8557,
+   "mesh view 2": 0.531,
+   "mesh view 3": 0.8588
+  },
+  "mean_of_letters": {
+   "lift, surface": 0.8386,
+   "lift, maximum": 0.8356,
+   "mesh": 0.8552,
+   "mesh view 0": 0.5157,
+   "mesh view 1": 0.8523,
+   "mesh view 2": 0.5222,
+   "mesh view 3": 0.8552
+  },
+  "mean_difference_lift_minus_mesh_95": [
+   -0.0166,
+   -0.0263,
+   -0.0063
+  ],
+  "per_letter": [
+   {
+    "id": 672,
+    "name": "π",
+    "winding": "title",
+    "lift": 0.813,
+    "mesh": 0.803
+   },
+   {
+    "id": 22,
+    "name": "ο",
+    "winding": "title",
+    "lift": 0.894,
+    "mesh": 0.927
+   },
+   {
+    "id": 1034,
+    "name": "α",
+    "winding": "w037",
+    "lift": 0.857,
+    "mesh": 0.828
+   },
+   {
+    "id": 574,
+    "name": "μ",
+    "winding": "title",
+    "lift": 0.854,
+    "mesh": 0.893
+   },
+   {
+    "id": 436,
+    "name": "τ",
+    "winding": "w049",
+    "lift": 0.653,
+    "mesh": 0.765
+   },
+   {
+    "id": 978,
+    "name": "ε",
+    "winding": "w040",
+    "lift": 0.746,
+    "mesh": 0.827
+   },
+   {
+    "id": 475,
+    "name": "υ",
+    "winding": "w053",
+    "lift": 0.742,
+    "mesh": 0.754
+   },
+   {
+    "id": 1006,
+    "name": "ψ",
+    "winding": "w045",
+    "lift": 0.89,
+    "mesh": 0.888
+   },
+   {
+    "id": 713,
+    "name": "ν",
+    "winding": "w059",
+    "lift": 0.819,
+    "mesh": 0.825
+   },
+   {
+    "id": 1099,
+    "name": "None",
+    "winding": "w059",
+    "lift": 0.808,
+    "mesh": 0.829
+   },
+   {
+    "id": 594,
+    "name": "None",
+    "winding": "w050",
+    "lift": 0.764,
+    "mesh": 0.838
+   },
+   {
+    "id": 586,
+    "name": "ρ",
+    "winding": "w024",
+    "lift": 0.962,
+    "mesh": 0.956
+   },
+   {
+    "id": 1051,
+    "name": "η",
+    "winding": "w035",
+    "lift": 0.795,
+    "mesh": 0.823
+   },
+   {
+    "id": 945,
+    "name": "τ",
+    "winding": "w058",
+    "lift": 0.914,
+    "mesh": 0.935
+   },
+   {
+    "id": 970,
+    "name": "κ",
+    "winding": "w039",
+    "lift": 0.92,
+    "mesh": 0.92
+   },
+   {
+    "id": 482,
+    "name": "ο",
+    "winding": "w055",
+    "lift": 0.905,
+    "mesh": 0.965
+   },
+   {
+    "id": 844,
+    "name": "κ",
+    "winding": "w034",
+    "lift": 0.725,
+    "mesh": 0.694
+   },
+   {
+    "id": 824,
+    "name": "ι",
+    "winding": "w047",
+    "lift": 0.904,
+    "mesh": 0.895
+   },
+   {
+    "id": 372,
+    "name": "ν",
+    "winding": "w040",
+    "lift": 0.931,
+    "mesh": 0.928
+   },
+   {
+    "id": 883,
+    "name": "α",
+    "winding": "w050",
+    "lift": 0.738,
+    "mesh": 0.76
+   },
+   {
+    "id": 872,
+    "name": "υ",
+    "winding": "w035",
+    "lift": 0.934,
+    "mesh": 0.946
+   },
+   {
+    "id": 974,
+    "name": "α",
+    "winding": "w039",
+    "lift": 0.951,
+    "mesh": 0.948
+   },
+   {
+    "id": 1110,
+    "name": "None",
+    "winding": "w059",
+    "lift": 0.656,
+    "mesh": 0.761
+   },
+   {
+    "id": 3,
+    "name": "ν",
+    "winding": "w059",
+    "lift": 0.961,
+    "mesh": 0.974
+   },
+   {
+    "id": 757,
+    "name": "ο",
+    "winding": "w024",
+    "lift": 0.7,
+    "mesh": 0.702
+   },
+   {
+    "id": 280,
+    "name": "δ",
+    "winding": "w047",
+    "lift": 0.948,
+    "mesh": 0.963
+   },
+   {
+    "id": 1180,
+    "name": "ν",
+    "winding": "w049",
+    "lift": 0.885,
+    "mesh": 0.889
+   },
+   {
+    "id": 868,
+    "name": "ν",
+    "winding": "w034",
+    "lift": 0.942,
+    "mesh": 0.941
+   },
+   {
+    "id": 954,
+    "name": "ν",
+    "winding": "w056",
+    "lift": 0.792,
+    "mesh": 0.782
+   },
+   {
+    "id": 774,
+    "name": "φ",
+    "winding": "w042",
+    "lift": 0.863,
+    "mesh": 0.869
+   },
+   {
+    "id": 453,
+    "name": "η",
+    "winding": "w052",
+    "lift": 0.822,
+    "mesh": 0.881
+   },
+   {
+    "id": 640,
+    "name": "ψ",
+    "winding": "w047",
+    "lift": 0.804,
+    "mesh": 0.8
+   },
+   {
+    "id": 1215,
+    "name": "ι",
+    "winding": "w047",
+    "lift": 0.796,
+    "mesh": 0.75
+   },
+   {
+    "id": 862,
+    "name": "θ",
+    "winding": "w034",
+    "lift": 0.869,
+    "mesh": 0.886
+   },
+   {
+    "id": 997,
+    "name": "ν",
+    "winding": "w045",
+    "lift": 0.846,
+    "mesh": 0.886
+   },
+   {
+    "id": 411,
+    "name": "π",
+    "winding": "w044",
+    "lift": 0.912,
+    "mesh": 0.945
+   },
+   {
+    "id": 900,
+    "name": "ν",
+    "winding": "w056",
+    "lift": 0.866,
+    "mesh": 0.875
+   },
+   {
+    "id": 18,
+    "name": "θ",
+    "winding": "title",
+    "lift": 0.858,
+    "mesh": 0.934
+   },
+   {
+    "id": 809,
+    "name": "π",
+    "winding": "w049",
+    "lift": 0.823,
+    "mesh": 0.851
+   },
+   {
+    "id": 517,
+    "name": "ο",
+    "winding": "w051",
+    "lift": 0.752,
+    "mesh": 0.802
+   },
+   {
+    "id": 753,
+    "name": "ο",
+    "winding": "w056",
+    "lift": 0.839,
+    "mesh": 0.896
+   },
+   {
+    "id": 568,
+    "name": "υ",
+    "winding": "title",
+    "lift": 0.933,
+    "mesh": 0.934
+   },
+   {
+    "id": 64,
+    "name": "ι",
+    "winding": "w059",
+    "lift": 0.791,
+    "mesh": 0.657
+   },
+   {
+    "id": 1058,
+    "name": "υ",
+    "winding": "w035",
+    "lift": 0.847,
+    "mesh": 0.879
+   },
+   {
+    "id": 99,
+    "name": "ο",
+    "winding": "w058",
+    "lift": 0.838,
+    "mesh": 0.746
+   },
+   {
+    "id": 262,
+    "name": "ν",
+    "winding": "w047",
+    "lift": 0.919,
+    "mesh": 0.928
+   },
+   {
+    "id": 530,
+    "name": "None",
+    "winding": "w054",
+    "lift": 0.904,
+    "mesh": 0.918
+   },
+   {
+    "id": 984,
+    "name": "η",
+    "winding": "w040",
+    "lift": 0.8,
+    "mesh": 0.792
+   },
+   {
+    "id": 959,
+    "name": "ν",
+    "winding": "w035",
+    "lift": 0.941,
+    "mesh": 0.963
+   },
+   {
+    "id": 539,
+    "name": "χ",
+    "winding": "w040",
+    "lift": 0.915,
+    "mesh": 0.953
+   },
+   {
+    "id": 267,
+    "name": "ο",
+    "winding": "w047",
+    "lift": 0.944,
+    "mesh": 0.951
+   },
+   {
+    "id": 896,
+    "name": "η",
+    "winding": "w056",
+    "lift": 0.754,
+    "mesh": 0.839
+   },
+   {
+    "id": 717,
+    "name": "ι",
+    "winding": "w059",
+    "lift": 0.846,
+    "mesh": 0.826
+   },
+   {
+    "id": 1030,
+    "name": "χ",
+    "winding": "w042",
+    "lift": 0.693,
+    "mesh": 0.72
+   },
+   {
+    "id": 116,
+    "name": "ω",
+    "winding": "w044",
+    "lift": 0.85,
+    "mesh": 0.867
+   },
+   {
+    "id": 494,
+    "name": "None",
+    "winding": "w040",
+    "lift": 0.891,
+    "mesh": 0.929
+   },
+   {
+    "id": 1161,
+    "name": "None",
+    "winding": "w040",
+    "lift": 0.6,
+    "mesh": 0.628
+   },
+   {
+    "id": 932,
+    "name": "η",
+    "winding": "w058",
+    "lift": 0.66,
+    "mesh": 0.724
+   },
+   {
+    "id": 468,
+    "name": "υ",
+    "winding": "w052",
+    "lift": 0.942,
+    "mesh": 0.957
+   },
+   {
+    "id": 1183,
+    "name": "α",
+    "winding": "w049",
+    "lift": 0.814,
+    "mesh": 0.86
+   },
+   {
+    "id": 701,
+    "name": "ν",
+    "winding": "w058",
+    "lift": 0.849,
+    "mesh": 0.87
+   },
+   {
+    "id": 178,
+    "name": "π",
+    "winding": "w044",
+    "lift": 0.891,
+    "mesh": 0.871
+   },
+   {
+    "id": 965,
+    "name": "ο",
+    "winding": "w035",
+    "lift": 0.755,
+    "mesh": 0.731
+   }
+  ]
+ },
+ "0814": {
+  "scroll": "PHerc0814",
+  "letters": 96,
+  "pixels": 2210639,
+  "all_pixels": {
+   "lift, surface": 0.8438,
+   "lift, maximum": 0.837,
+   "mesh": 0.8499,
+   "mesh view 0": 0.5212,
+   "mesh view 1": 0.8499,
+   "mesh view 2": 0.523,
+   "mesh view 3": 0.8482
+  },
+  "mean_of_letters": {
+   "lift, surface": 0.8675,
+   "lift, maximum": 0.8612,
+   "mesh": 0.8804,
+   "mesh view 0": 0.5196,
+   "mesh view 1": 0.8804,
+   "mesh view 2": 0.5216,
+   "mesh view 3": 0.8788
+  },
+  "mean_difference_lift_minus_mesh_95": [
+   -0.0129,
+   -0.0228,
+   -0.0034
+  ],
+  "per_letter": [
+   {
+    "id": 933,
+    "name": "η",
+    "winding": "T043",
+    "lift": 0.758,
+    "mesh": 0.805
+   },
+   {
+    "id": 535,
+    "name": "None",
+    "winding": "T068",
+    "lift": 0.989,
+    "mesh": 0.995
+   },
+   {
+    "id": 170,
+    "name": "None",
+    "winding": "T046",
+    "lift": 0.977,
+    "mesh": 0.989
+   },
+   {
+    "id": 6,
+    "name": "ς",
+    "winding": "T041",
+    "lift": 0.934,
+    "mesh": 0.887
+   },
+   {
+    "id": 17,
+    "name": "π",
+    "winding": "T041",
+    "lift": 0.809,
+    "mesh": 0.885
+   },
+   {
+    "id": 458,
+    "name": "η",
+    "winding": "T080",
+    "lift": 0.513,
+    "mesh": 0.59
+   },
+   {
+    "id": 75,
+    "name": "π",
+    "winding": "T047",
+    "lift": 0.677,
+    "mesh": 0.656
+   },
+   {
+    "id": 14,
+    "name": "γ",
+    "winding": "T040",
+    "lift": 0.934,
+    "mesh": 0.944
+   },
+   {
+    "id": 23,
+    "name": "ν",
+    "winding": "T021",
+    "lift": 0.912,
+    "mesh": 0.871
+   },
+   {
+    "id": 562,
+    "name": "κ",
+    "winding": "T065",
+    "lift": 0.92,
+    "mesh": 0.846
+   },
+   {
+    "id": 127,
+    "name": "ω",
+    "winding": "T013",
+    "lift": 0.902,
+    "mesh": 0.942
+   },
+   {
+    "id": 551,
+    "name": "None",
+    "winding": "T066",
+    "lift": 0.883,
+    "mesh": 0.926
+   },
+   {
+    "id": 523,
+    "name": "δ",
+    "winding": "T069",
+    "lift": 0.893,
+    "mesh": 0.96
+   },
+   {
+    "id": 11,
+    "name": "τ",
+    "winding": "T042",
+    "lift": 0.955,
+    "mesh": 0.975
+   },
+   {
+    "id": 505,
+    "name": "υ",
+    "winding": "T070",
+    "lift": 0.94,
+    "mesh": 0.923
+   },
+   {
+    "id": 563,
+    "name": "α",
+    "winding": "T065",
+    "lift": 0.866,
+    "mesh": 0.868
+   },
+   {
+    "id": 354,
+    "name": "μ",
+    "winding": "T051",
+    "lift": 0.934,
+    "mesh": 0.967
+   },
+   {
+    "id": 12,
+    "name": "χ",
+    "winding": "T042",
+    "lift": 0.847,
+    "mesh": 0.791
+   },
+   {
+    "id": 32,
+    "name": "κ",
+    "winding": "T041",
+    "lift": 0.86,
+    "mesh": 0.826
+   },
+   {
+    "id": 9,
+    "name": "ν",
+    "winding": "T042",
+    "lift": 0.968,
+    "mesh": 0.981
+   },
+   {
+    "id": 609,
+    "name": "υ",
+    "winding": "T062",
+    "lift": 0.845,
+    "mesh": 0.835
+   },
+   {
+    "id": 10,
+    "name": "ν",
+    "winding": "T042",
+    "lift": 0.984,
+    "mesh": 0.995
+   },
+   {
+    "id": 152,
+    "name": "ρ",
+    "winding": "T041",
+    "lift": 0.769,
+    "mesh": 0.817
+   },
+   {
+    "id": 985,
+    "name": "η",
+    "winding": "T052",
+    "lift": 0.742,
+    "mesh": 0.875
+   },
+   {
+    "id": 26,
+    "name": "π",
+    "winding": "T041",
+    "lift": 0.77,
+    "mesh": 0.76
+   },
+   {
+    "id": 22,
+    "name": "κ",
+    "winding": "T049",
+    "lift": 0.869,
+    "mesh": 0.908
+   },
+   {
+    "id": 324,
+    "name": "None",
+    "winding": "T022",
+    "lift": 0.98,
+    "mesh": 0.968
+   },
+   {
+    "id": 920,
+    "name": "η",
+    "winding": "T043",
+    "lift": 0.882,
+    "mesh": 0.885
+   },
+   {
+    "id": 542,
+    "name": "η",
+    "winding": "T067",
+    "lift": 0.92,
+    "mesh": 0.843
+   },
+   {
+    "id": 235,
+    "name": "τ",
+    "winding": "T026",
+    "lift": 0.981,
+    "mesh": 0.991
+   },
+   {
+    "id": 536,
+    "name": "τ",
+    "winding": "T068",
+    "lift": 0.989,
+    "mesh": 0.985
+   },
+   {
+    "id": 194,
+    "name": "α",
+    "winding": "T015",
+    "lift": 0.74,
+    "mesh": 0.893
+   },
+   {
+    "id": 5,
+    "name": "ι",
+    "winding": "T041",
+    "lift": 0.977,
+    "mesh": 0.995
+   },
+   {
+    "id": 42,
+    "name": "None",
+    "winding": "T042",
+    "lift": 0.892,
+    "mesh": 0.943
+   },
+   {
+    "id": 531,
+    "name": "None",
+    "winding": "T068",
+    "lift": 0.601,
+    "mesh": 0.693
+   },
+   {
+    "id": 159,
+    "name": "κ",
+    "winding": "T041",
+    "lift": 0.771,
+    "mesh": 0.79
+   },
+   {
+    "id": 181,
+    "name": "None",
+    "winding": "T048",
+    "lift": 0.879,
+    "mesh": 0.885
+   },
+   {
+    "id": 341,
+    "name": "π",
+    "winding": "T046",
+    "lift": 0.922,
+    "mesh": 0.933
+   },
+   {
+    "id": 549,
+    "name": "η",
+    "winding": "T066",
+    "lift": 0.789,
+    "mesh": 0.857
+   },
+   {
+    "id": 262,
+    "name": "τ",
+    "winding": "T031",
+    "lift": 0.975,
+    "mesh": 0.974
+   },
+   {
+    "id": 342,
+    "name": "None",
+    "winding": "T047",
+    "lift": 0.925,
+    "mesh": 0.922
+   },
+   {
+    "id": 444,
+    "name": "κ",
+    "winding": "T059",
+    "lift": 0.726,
+    "mesh": 0.822
+   },
+   {
+    "id": 16,
+    "name": "None",
+    "winding": "T039",
+    "lift": 0.826,
+    "mesh": 0.892
+   },
+   {
+    "id": 87,
+    "name": "None",
+    "winding": "T010",
+    "lift": 0.962,
+    "mesh": 0.958
+   },
+   {
+    "id": 3,
+    "name": "ι",
+    "winding": "T041",
+    "lift": 0.786,
+    "mesh": 0.808
+   },
+   {
+    "id": 135,
+    "name": "None",
+    "winding": "T014",
+    "lift": 0.833,
+    "mesh": 0.833
+   },
+   {
+    "id": 227,
+    "name": "ο",
+    "winding": "T021",
+    "lift": 0.885,
+    "mesh": 0.888
+   },
+   {
+    "id": 412,
+    "name": "ν",
+    "winding": "T056",
+    "lift": 0.822,
+    "mesh": 0.833
+   },
+   {
+    "id": 192,
+    "name": "η",
+    "winding": "T049",
+    "lift": 0.936,
+    "mesh": 0.959
+   },
+   {
+    "id": 19,
+    "name": "None",
+    "winding": "T042",
+    "lift": 0.938,
+    "mesh": 0.95
+   },
+   {
+    "id": 510,
+    "name": "η",
+    "winding": "T069",
+    "lift": 0.905,
+    "mesh": 0.912
+   },
+   {
+    "id": 79,
+    "name": "ν",
+    "winding": "T011",
+    "lift": 0.947,
+    "mesh": 0.937
+   },
+   {
+    "id": 325,
+    "name": "None",
+    "winding": "T022",
+    "lift": 0.939,
+    "mesh": 0.934
+   },
+   {
+    "id": 21,
+    "name": "None",
+    "winding": "T045",
+    "lift": 0.911,
+    "mesh": 0.935
+   },
+   {
+    "id": 7,
+    "name": "μ",
+    "winding": "T041",
+    "lift": 0.929,
+    "mesh": 0.948
+   },
+   {
+    "id": 4,
+    "name": "α",
+    "winding": "T041",
+    "lift": 0.911,
+    "mesh": 0.894
+   },
+   {
+    "id": 2,
+    "name": "γ",
+    "winding": "T041",
+    "lift": 0.973,
+    "mesh": 0.961
+   },
+   {
+    "id": 507,
+    "name": "None",
+    "winding": "T069",
+    "lift": 0.935,
+    "mesh": 0.979
+   },
+   {
+    "id": 236,
+    "name": "τ",
+    "winding": "T026",
+    "lift": 0.922,
+    "mesh": 0.933
+   },
+   {
+    "id": 33,
+    "name": "ι",
+    "winding": "T041",
+    "lift": 0.78,
+    "mesh": 0.74
+   },
+   {
+    "id": 628,
+    "name": "ν",
+    "winding": "T041",
+    "lift": 0.84,
+    "mesh": 0.803
+   },
+   {
+    "id": 873,
+    "name": "ν",
+    "winding": "T041",
+    "lift": 0.906,
+    "mesh": 0.886
+   },
+   {
+    "id": 275,
+    "name": "η",
+    "winding": "T027",
+    "lift": 0.842,
+    "mesh": 0.85
+   },
+   {
+    "id": 24,
+    "name": "ν",
+    "winding": "T041",
+    "lift": 0.901,
+    "mesh": 0.893
+   },
+   {
+    "id": 379,
+    "name": "None",
+    "winding": "T053",
+    "lift": 0.955,
+    "mesh": 0.976
+   },
+   {
+    "id": 784,
+    "name": "υ",
+    "winding": "T040",
+    "lift": 0.893,
+    "mesh": 0.907
+   },
+   {
+    "id": 826,
+    "name": "η",
+    "winding": "T041",
+    "lift": 0.754,
+    "mesh": 0.79
+   },
+   {
+    "id": 206,
+    "name": "None",
+    "winding": "T018",
+    "lift": 0.869,
+    "mesh": 0.814
+   },
+   {
+    "id": 1,
+    "name": "μ",
+    "winding": "T041",
+    "lift": 0.93,
+    "mesh": 0.938
+   },
+   {
+    "id": 286,
+    "name": "α",
+    "winding": "T033",
+    "lift": 0.698,
+    "mesh": 0.78
+   },
+   {
+    "id": 360,
+    "name": "ο",
+    "winding": "T052",
+    "lift": 0.752,
+    "mesh": 0.795
+   },
+   {
+    "id": 306,
+    "name": "μ",
+    "winding": "T041",
+    "lift": 0.733,
+    "mesh": 0.734
+   },
+   {
+    "id": 202,
+    "name": "τ",
+    "winding": "T017",
+    "lift": 0.973,
+    "mesh": 0.972
+   },
+   {
+    "id": 564,
+    "name": "ι",
+    "winding": "T065",
+    "lift": 0.815,
+    "mesh": 0.783
+   },
+   {
+    "id": 46,
+    "name": "None",
+    "winding": "T043",
+    "lift": 0.783,
+    "mesh": 0.891
+   },
+   {
+    "id": 232,
+    "name": "ν",
+    "winding": "T023",
+    "lift": 0.941,
+    "mesh": 0.924
+   },
+   {
+    "id": 209,
+    "name": "ν",
+    "winding": "T018",
+    "lift": 0.841,
+    "mesh": 0.71
+   },
+   {
+    "id": 541,
+    "name": "χ",
+    "winding": "T067",
+    "lift": 0.89,
+    "mesh": 0.869
+   },
+   {
+    "id": 897,
+    "name": "None",
+    "winding": "T041",
+    "lift": 0.788,
+    "mesh": 0.9
+   },
+   {
+    "id": 943,
+    "name": "η",
+    "winding": "T043",
+    "lift": 0.884,
+    "mesh": 0.838
+   },
+   {
+    "id": 179,
+    "name": "ν",
+    "winding": "T048",
+    "lift": 0.869,
+    "mesh": 0.928
+   },
+   {
+    "id": 296,
+    "name": "η",
+    "winding": "T035",
+    "lift": 0.88,
+    "mesh": 0.949
+   },
+   {
+    "id": 13,
+    "name": "χ",
+    "winding": "T041",
+    "lift": 0.906,
+    "mesh": 0.86
+   },
+   {
+    "id": 1020,
+    "name": "η",
+    "winding": "T066",
+    "lift": 0.786,
+    "mesh": 0.849
+   },
+   {
+    "id": 102,
+    "name": "None",
+    "winding": "T012",
+    "lift": 0.904,
+    "mesh": 0.911
+   },
+   {
+    "id": 955,
+    "name": "None",
+    "winding": "T044",
+    "lift": 0.655,
+    "mesh": 0.701
+   },
+   {
+    "id": 204,
+    "name": "None",
+    "winding": "T018",
+    "lift": 0.963,
+    "mesh": 0.941
+   },
+   {
+    "id": 282,
+    "name": "None",
+    "winding": "T032",
+    "lift": 0.957,
+    "mesh": 0.921
+   },
+   {
+    "id": 15,
+    "name": "γ",
+    "winding": "T040",
+    "lift": 0.948,
+    "mesh": 0.978
+   },
+   {
+    "id": 437,
+    "name": "ν",
+    "winding": "T058",
+    "lift": 0.904,
+    "mesh": 0.952
+   },
+   {
+    "id": 160,
+    "name": "None",
+    "winding": "T042",
+    "lift": 0.873,
+    "mesh": 0.806
+   },
+   {
+    "id": 745,
+    "name": "ν",
+    "winding": "T028",
+    "lift": 0.943,
+    "mesh": 0.989
+   },
+   {
+    "id": 96,
+    "name": "ο",
+    "winding": "T011",
+    "lift": 0.595,
+    "mesh": 0.684
+   },
+   {
+    "id": 753,
+    "name": "κ",
+    "winding": "T029",
+    "lift": 0.926,
+    "mesh": 0.886
+   },
+   {
+    "id": 208,
+    "name": "None",
+    "winding": "T018",
+    "lift": 0.81,
+    "mesh": 0.847
+   },
+   {
+    "id": 473,
+    "name": "η",
+    "winding": "T074",
+    "lift": 0.836,
+    "mesh": 0.769
+   }
+  ]
+ },
+ "1451": {
+  "scroll": "PHerc1451",
+  "letters": 11,
+  "pixels": 735107,
+  "all_pixels": {
+   "lift, surface": 0.6729,
+   "lift, maximum": 0.6756,
+   "mesh": 0.6628,
+   "mesh view 0": 0.6105,
+   "mesh view 1": 0.6628,
+   "mesh view 2": 0.5882,
+   "mesh view 3": 0.6568
+  },
+  "mean_of_letters": {
+   "lift, surface": 0.734,
+   "lift, maximum": 0.739,
+   "mesh": 0.7418,
+   "mesh view 0": 0.5774,
+   "mesh view 1": 0.7418,
+   "mesh view 2": 0.5497,
+   "mesh view 3": 0.7366
+  },
+  "mean_difference_lift_minus_mesh_95": [
+   -0.0078,
+   -0.043,
+   0.0292
+  ],
+  "per_letter": [
+   {
+    "id": 1876,
+    "name": "χ",
+    "winding": "T046",
+    "lift": 0.88,
+    "mesh": 0.946
+   },
+   {
+    "id": 1880,
+    "name": "ο.",
+    "winding": "T046",
+    "lift": 0.83,
+    "mesh": 0.885
+   },
+   {
+    "id": 1883,
+    "name": "ι.",
+    "winding": "T046",
+    "lift": 0.712,
+    "mesh": 0.785
+   },
+   {
+    "id": 1872,
+    "name": "θ",
+    "winding": "T053",
+    "lift": 0.726,
+    "mesh": 0.675
+   },
+   {
+    "id": 43,
+    "name": "ρ",
+    "winding": "T053",
+    "lift": 0.685,
+    "mesh": 0.622
+   },
+   {
+    "id": 1874,
+    "name": "ι",
+    "winding": "T053",
+    "lift": 0.562,
+    "mesh": 0.572
+   },
+   {
+    "id": 1878,
+    "name": "?",
+    "winding": "T046",
+    "lift": 0.703,
+    "mesh": 0.787
+   },
+   {
+    "id": 1892,
+    "name": "η.",
+    "winding": "T044",
+    "lift": 0.853,
+    "mesh": 0.81
+   },
+   {
+    "id": 1889,
+    "name": "ρ.",
+    "winding": "T046",
+    "lift": 0.793,
+    "mesh": 0.732
+   },
+   {
+    "id": 1886,
+    "name": "ρ.",
+    "winding": "T046",
+    "lift": 0.649,
+    "mesh": 0.73
+   },
+   {
+    "id": 62,
+    "name": "υ",
+    "winding": "T053",
+    "lift": 0.682,
+    "mesh": 0.614
+   }
+  ]
+ }
+}
